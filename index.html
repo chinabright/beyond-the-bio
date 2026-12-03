@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Beyond the Bio: an interactive prototype for consent-aware research networking at CHI.">
+  <title>Beyond the Bio</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="vendor/qrcode.js"></script>
+  <script defer src="profiles.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="./"><img src="icon.svg" alt="" width="36" height="36">Beyond the Bio</a>
+      <span class="badge">CHI 2027 · Competition prototype</span>
+    </div>
+  </header>
+  <main class="wrap" id="main">
+    <section class="hero" aria-labelledby="intro">
+      <p class="eyebrow">THE CONFERENCE HALLWAY, REIMAGINED</p>
+      <h1 id="intro">Find a reason<br>to say <em>hello.</em></h1>
+      <p class="lead">Explore shared interests, discover complementary skills, and decide what more to share when you meet.</p>
+      <div class="hero-actions">
+        <button type="button" id="guided">Try the guided example <span aria-hidden="true">→</span></button>
+        <a class="text-link" href="#directory">Browse demo researchers</a>
+      </div>
+    </section>
+    <aside class="notice" aria-label="About this prototype"><strong>Demo mode</strong> · Fictional profiles and simulated consent. No profile data is sent to a server. Please use fictional details when editing.</aside>
+    <div class="layout">
+      <section class="panel" id="directory" aria-labelledby="discover-heading">
+        <p class="eyebrow">01 / EXPLORE</p>
+        <h2 id="discover-heading">Find a researcher</h2>
+        <form id="lookup">
+          <label for="participant-id">Participant ID</label>
+          <div class="inline">
+            <input id="participant-id" placeholder="e.g. P024" maxlength="12" autocapitalize="characters" required>
+            <button type="submit">Explore</button>
+          </div>
+        </form>
+        <p id="lookup-message" role="status"></p>
+        <ul id="people" class="people"></ul>
+      </section>
+      <section class="panel" id="comparison" aria-labelledby="comparison-heading">
+        <p class="eyebrow">02 / START A CONVERSATION</p>
+        <h2 id="comparison-heading" tabindex="-1">Conversation card</h2>
+        <div id="result"><p class="muted">Choose a researcher to see what you could talk about.</p></div>
+      </section>
+    </div>
+    <section class="panel exchange" id="exchange" aria-labelledby="exchange-heading" hidden>
+      <p class="eyebrow">03 / MEET IN PERSON</p>
+      <h2 id="exchange-heading" tabindex="-1">Share a little more</h2>
+      <p id="exchange-intro"></p>
+      <div class="exchange-grid">
+        <div id="qr-area"><div id="qr"></div><a id="qr-link" class="text-link" href="./">Open request without a camera</a></div>
+        <div>
+          <p class="muted" id="role-copy"></p>
+          <button type="button" class="secondary" id="review">Switch to the owner’s view</button>
+          <form id="approval" hidden>
+            <fieldset>
+              <legend id="approval-label"></legend>
+              <div id="fields"></div>
+            </fieldset>
+            <p id="approval-message" role="status"></p>
+            <div class="inline actions">
+              <button type="submit">Share selected fields</button>
+              <button type="button" class="secondary" id="deny">Not now</button>
+            </div>
+          </form>
+          <p id="exchange-status" role="status"></p>
+          <a id="return-card" class="text-link" href="#comparison" hidden>Back to the conversation card</a>
+        </div>
+      </div>
+    </section>
+    <details class="panel profile" id="profile">
+      <summary>Your demo profile <span id="profile-name"></span></summary>
+      <form id="editor">
+        <p class="muted">Choose a fictional identity. Changes last until you reload this page.</p>
+        <label for="identity">Demo identity</label>
+        <select id="identity"></select>
+        <div id="editor-fields"></div>
+        <button type="submit">Save demo profile</button>
+        <p id="save-status" role="status"></p>
+      </form>
+    </details>
+  </main>
+  <footer class="wrap">Beyond the Bio · Independent prototype for the CHI Digital Experience Competition · <a href="walkthrough.html">Walkthrough</a></footer>
+  <noscript><p class="wrap">Enable JavaScript to try the interactive prototype.</p></noscript>
+</body>
+</html>
